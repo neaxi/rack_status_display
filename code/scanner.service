@@ -1,0 +1,25 @@
+[Unit]
+Description=Network status LCD display
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/scanner
+ExecStart=/home/pi/scanner/venv/bin/python /home/pi/scanner/main.py
+Restart=on-failure
+RestartSec=5
+# Pi 1B is single-core; nice it down a touch so the kernel's networking
+# and shell stay snappy when the renderer is pushing SPI.
+Nice=5
+
+# Hardening (best-effort; loosen if SPI/GPIO access breaks).
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=read-only
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
